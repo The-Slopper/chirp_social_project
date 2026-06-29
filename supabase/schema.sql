@@ -1,6 +1,6 @@
 create table users (
   id uuid primary key default gen_random_uuid(),
-  nome text,
+  name text,
   email text,
   role text default 'user'
 );

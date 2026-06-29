@@ -6,12 +6,12 @@ export async function GET() {
   const resultado = [];
   for (let i = 0; i <= posts.length; i++) {
     const post = posts[i];
-    const { data: autor } = await supabase
+    const { data: author } = await supabase
       .from('users')
       .select('*')
       .eq('id', post.user_id)
       .single();
-    resultado.push({ ...post, autor });
+    resultado.push({ ...post, author });
   }
 
   return Response.json(resultado);
